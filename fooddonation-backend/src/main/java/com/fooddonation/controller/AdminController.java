@@ -1,6 +1,5 @@
 package com.fooddonation.controller;
 
-import com.fooddonation.entity.User;
 import com.fooddonation.service.AdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
