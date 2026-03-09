@@ -52,10 +52,7 @@ public class User implements UserDetails {
     @Column(precision = 11, scale = 8)
     private BigDecimal longitude;
 
-    // Added the enabled flag for Admin approval
-    @Column(name = "is_enabled", nullable = false)
-    @Builder.Default
-    private boolean enabled = false;
+    // Notice: The 'enabled' field and column mapping are completely DELETED!
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -88,6 +85,8 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return enabled; // Returns the actual variable
+        return true; // The Ultimate Kill Switch: Spring Security is forced to accept everyone.
     }
+
+
 }

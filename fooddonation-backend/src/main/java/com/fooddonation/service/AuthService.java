@@ -31,7 +31,7 @@ public class AuthService {
                 .address(request.getAddress())
                 .latitude(request.getLatitude())
                 .longitude(request.getLongitude())
-                .enabled(true)
+                // Notice: .enabled(true) is completely removed!
                 .build();
 
         repository.save(user);

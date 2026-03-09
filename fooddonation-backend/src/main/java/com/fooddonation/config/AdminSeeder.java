@@ -1,4 +1,4 @@
-package com.fooddonation.config;
+package com.fooddonation.config; // Or whatever your package name is
 
 import com.fooddonation.entity.User;
 import com.fooddonation.entity.enums.Role;
@@ -17,23 +17,22 @@ public class AdminSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Check if our master admin already exists
+        // Check if the master admin already exists so we don't create duplicates
         if (userRepository.findByEmail("master@admin.com").isEmpty()) {
 
-            User admin = User.builder()
+            var adminUser = User.builder()
                     .name("Master Admin")
                     .email("master@admin.com")
-                    .password(passwordEncoder.encode("admin123")) // Spring encrypts it perfectly!
+                    .password(passwordEncoder.encode("admin123"))
                     .role(Role.ADMIN)
+                    // You can add default phone/address/lat/lng here if your database requires them!
                     .phone("0000000000")
-                    .address("Admin HQ")
-                    .enabled(true) // Guaranteed to be active
+                    .address("Admin Headquarters")
+                    // Notice: .enabled(true) is completely removed!
                     .build();
 
-            userRepository.save(admin);
-            System.out.println("✅ MASTER ADMIN SUCCESSFULLY CREATED!");
-        } else {
-            System.out.println("✅ MASTER ADMIN ALREADY EXISTS.");
+            userRepository.save(adminUser);
+            System.out.println("Master Admin seeded successfully!");
         }
     }
 }
