@@ -31,6 +31,7 @@ public class AuthService {
                 .address(request.getAddress())
                 .latitude(request.getLatitude())
                 .longitude(request.getLongitude())
+                .enabled(true)
                 .build();
 
         repository.save(user);
