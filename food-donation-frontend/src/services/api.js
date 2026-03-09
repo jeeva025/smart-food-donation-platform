@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create a custom Axios instance
 const api = axios.create({
-  baseURL: 'https://smart-food-donation-platform.onrender.com', // Pointing to your Spring Boot server
+  baseURL: 'https://smart-food-donation-platform.onrender.com/api/v1', // Pointing to your Spring Boot server
   headers: {
     'Content-Type': 'application/json',
   },
