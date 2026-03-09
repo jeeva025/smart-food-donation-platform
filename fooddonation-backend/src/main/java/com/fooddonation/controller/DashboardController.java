@@ -33,7 +33,6 @@ public class DashboardController {
         return ResponseEntity.ok(dashboardService.getPlatformStats());
     }
 
-    // THIS IS WHERE IT BELONGS!
     @GetMapping("/pickups/me")
     @PreAuthorize("hasRole('NGO')")
     public ResponseEntity<java.util.List<com.fooddonation.entity.Pickup>> getMyPickups() {

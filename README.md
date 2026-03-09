@@ -1,72 +1,169 @@
-# 🥗 Smart Food Donation Platform
+# 🍲 Smart Food Donation Platform
 
-A full-stack, real-time web application engineered to bridge the gap between surplus food and starvation. This platform seamlessly connects local restaurants (donors) with nearby NGOs (receivers), ensuring that excess food reaches those in need rather than ending up in landfills.
+## 📖 Overview
 
-## 🚀 Live Demo
-*(Placeholder: Add your live Vercel/Railway link here once deployed)*
+The **Smart Food Donation Platform** is a full-stack, enterprise-grade
+web application built to bridge the gap between food donors and those in
+need.
 
-## ✨ Key Features
+This project demonstrates a **complete cloud-hosted architecture**
+featuring a React frontend, a containerized Spring Boot backend, and a
+secure MySQL cloud database.
 
-* **Role-Based Access Control (RBAC):** Secure, distinct dashboards for three user types: 
-  * **Restaurants:** Post surplus food, track donation history, and monitor statuses.
-  * **NGOs:** View available food within a dynamic radius, claim donations, and schedule pickups.
-  * **Admins:** Global platform monitoring, statistics overview, and user account approval workflow.
-* **Geospatial Matching:** Utilizes the **Haversine formula** at the database layer to calculate exact distances between NGOs and restaurants, allowing NGOs to filter donations by a precise kilometer radius.
-* **Stateless Authentication:** Fully secured RESTful APIs using **JSON Web Tokens (JWT)** and Spring Security.
-* **Modern UI/UX:** Responsive, component-based frontend built with React and styled rapidly with Tailwind CSS.
+It includes a **frictionless, custom-built JWT authentication flow** and
+addresses modern deployment challenges such as **CORS configuration,
+dynamic port binding, and Single Page Application (SPA) routing**.
 
-## 🛠️ Tech Stack
+------------------------------------------------------------------------
 
-**Frontend:**
-* React.js (Vite)
-* Tailwind CSS
-* React Router DOM (Protected Routes)
-* Axios (with HTTP Interceptors for JWT attachment)
+# 🚀 Tech Stack
 
-**Backend:**
-* Java 17+
-* Spring Boot 3
-* Spring Security (JWT-based Auth)
-* Spring Data JPA / Hibernate
+### Frontend
 
-**Database:**
-* MySQL (Relational Data, Geospatial Queries)
+-   React.js\
+-   Vite\
+-   React Router
 
----
+### Backend
 
-## ⚙️ Local Installation & Setup
+-   Java 17\
+-   Spring Boot 3\
+-   Spring Data JPA\
+-   Spring Security
 
-To run this project locally, you will need **Java 17+**, **Node.js**, and **MySQL** installed on your machine.
+### Database
 
-### 1. Database Setup
-Create a new MySQL database for the application:
-```sql
-CREATE DATABASE food_donation_db;
-2. Backend Setup (Spring Boot)
-Clone the repository.
+-   MySQL (Hosted on Aiven Cloud)
 
-Navigate to the backend directory.
+### Authentication
 
-Open src/main/resources/application.properties and update your database credentials:
+-   JSON Web Tokens (JWT)
 
-Properties
-spring.datasource.url=jdbc:mysql://localhost:3306/food_donation_db
-spring.datasource.username=root
-spring.datasource.password=your_password
-Run the application using Maven or your IDE. The server will start on http://localhost:8080.
-(Note: A Master Admin account is automatically seeded on the first run).
+### Deployment
 
-3. Frontend Setup (React/Vite)
-Open a new terminal and navigate to the frontend directory:
+-   Vercel (Frontend)\
+-   Render (Backend)
 
-Bash
-cd food-donation-frontend
-Install the dependencies:
+------------------------------------------------------------------------
 
-Bash
+# ✨ Key Features
+
+### 🔐 Stateless JWT Authentication
+
+Secure registration and login system using encoded **JSON Web Tokens**.
+
+### ⚡ Frictionless Onboarding
+
+Users are automatically approved during registration to streamline
+**portfolio review and testing**.
+
+### ☁️ Cloud-Native Database
+
+Persistent storage using a **live Aiven MySQL cloud database**,
+completely decoupled from the application server.
+
+### 🔑 Secure Environment Configuration
+
+Sensitive credentials such as **database passwords and JWT secrets** are
+stored using environment variables instead of source code.
+
+### 🌐 Production-Ready SPA Routing
+
+Custom `vercel.json` configuration prevents **404 errors when refreshing
+pages** in a deployed React application.
+
+### 🔗 Configured CORS Policy
+
+Explicit cross-origin configuration allowing secure communication
+between: - Vercel frontend - Render backend
+
+------------------------------------------------------------------------
+
+# 🛠️ Local Development Setup
+
+## Prerequisites
+
+-   Java 17+
+-   Node.js & npm
+-   MySQL Workbench (or any SQL client)
+-   Git
+
+------------------------------------------------------------------------
+
+# 1️⃣ Backend Setup (Spring Boot)
+
+Clone the repository and navigate to the backend directory.
+
+Configure the following **environment variables** in your IDE (IntelliJ
+/ Eclipse):
+
+    DB_PASSWORD=your_aiven_database_password
+    JWT_SECRET=your_256_bit_secret_key
+
+Run the application:
+
+    FooddonationApplication.java
+
+The backend server will start at:
+
+    http://localhost:8080
+
+------------------------------------------------------------------------
+
+# 2️⃣ Frontend Setup (React)
+
+Navigate to the frontend directory.
+
+### Install dependencies
+
+``` bash
 npm install
-Start the Vite development server:
+```
 
-Bash
+### Create `.env` file
+
+Add your local backend API URL:
+
+    VITE_API_BASE_URL=http://localhost:8080/api/v1
+
+### Start the development server
+
+``` bash
 npm run dev
-Open your browser and navigate to http://localhost:5173.
+```
+
+------------------------------------------------------------------------
+
+# 📡 API Endpoints (Authentication)
+
+  ----------------------------------------------------------------------------------------------------------------------
+  Method            Endpoint                  Description       Request Body
+  ----------------- ------------------------- ----------------- --------------------------------------------------------
+  POST              `/api/v1/auth/register`   Register a new    `{ "name": "...", "email": "...", "password": "..." }`
+                                              user              
+
+  POST              `/api/v1/auth/login`      Authenticate user `{ "email": "...", "password": "..." }`
+                                              and return JWT    
+  ----------------------------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+# ☁️ Deployment Architecture
+
+### Frontend
+
+Deployed using **Vercel** with a custom rewrite rule to support **React
+Router history APIs**.
+
+### Backend
+
+Deployed as a **Render Web Service** using dynamic port binding:
+
+    ${PORT:8080}
+
+This ensures compatibility with **Render's health check requirements**.
+
+### Database
+
+Hosted on **Aiven MySQL Cloud**, using a connection string without
+hardcoded credentials for enhanced security.

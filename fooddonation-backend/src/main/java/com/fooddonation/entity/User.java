@@ -52,7 +52,6 @@ public class User implements UserDetails {
     @Column(precision = 11, scale = 8)
     private BigDecimal longitude;
 
-    // Notice: The 'enabled' field and column mapping are completely DELETED!
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)

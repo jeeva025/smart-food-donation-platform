@@ -27,8 +27,7 @@ public class AdminService {
     }
 
     public String approveUser(Long id) {
-        // Feature removed to reduce friction for portfolio reviews.
-        // Everyone is automatically approved upon registration!
+        
         return "User approved successfully";
     }
 }

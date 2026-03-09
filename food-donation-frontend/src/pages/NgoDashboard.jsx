@@ -40,10 +40,10 @@ const NgoDashboard = () => {
     }
 
     try {
-      // Step 1: Accept the donation
+      //  Accept the donation
       await api.post(`/donations/${donationId}/accept`);
       
-      // Step 2: Schedule the pickup
+      // SSchedule the pickup
       // Format datetime for Spring Boot
       const formattedTime = new Date(pickupTime).toISOString().slice(0, 19);
       await api.post('/dashboard/pickup/schedule', {

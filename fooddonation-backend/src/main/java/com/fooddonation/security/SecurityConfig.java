@@ -46,7 +46,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // 3. This Bean defines exactly who is allowed to talk to your backend
+    // This Bean defines exactly who is allowed to talk to your backend
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();

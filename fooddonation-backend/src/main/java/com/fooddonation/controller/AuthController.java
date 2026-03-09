@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*") // Update this to your React app's URL in production
+@CrossOrigin(origins = "*") 
 public class AuthController {
 
     private final AuthService service;

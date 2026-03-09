@@ -28,8 +28,7 @@ public class Review {
     @JoinColumn(name = "ngo_id", nullable = false)
     private User ngo;
 
-    // We can enforce the 1-5 rating constraint at the database level via schema,
-    // but we'll also validate this in our DTOs later.
+   
     private Integer rating;
 
     @Column(columnDefinition = "TEXT")
