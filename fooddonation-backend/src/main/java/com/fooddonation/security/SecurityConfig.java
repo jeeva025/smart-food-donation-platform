@@ -29,10 +29,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors(Customizer.withDefaults()) // 1. Tells Spring to look for the CorsConfigurationSource Bean below
+                .cors(Customizer.withDefaults()) 
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // 2. Explicitly allows browser preflight checks
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() 
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .anyRequest().authenticated()
@@ -46,23 +46,19 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // This Bean defines exactly who is allowed to talk to your backend
+  
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // Explicitly allow your React Vite development server
         configuration.setAllowedOrigins(List.of("http://localhost:5173","https://smart-food-donation-platform.vercel.app/"));
 
-        // Allow the HTTP methods React will use
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
-        // Allow the headers we need, especially the Authorization header for our JWT token
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // Apply these CORS rules to all endpoints (/**)
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
