@@ -97,7 +97,7 @@ Clone the repository and navigate to the backend directory.
 Configure the following **environment variables** in your IDE (IntelliJ
 / Eclipse):
 
-    DB_PASSWORD=your_aiven_database_password
+    DB_PASSWORD=your_database_password
     JWT_SECRET=your_256_bit_secret_key
 
 Run the application:
