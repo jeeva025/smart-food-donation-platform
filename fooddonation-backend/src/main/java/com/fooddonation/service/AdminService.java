@@ -21,7 +21,7 @@ public class AdminService {
                         .name(user.getName())
                         .email(user.getEmail())
                         .role(user.getRole().name())
-                        .enabled(true) // Hardcoded to true so your React UI still looks nice
+                        .enabled(true) 
                         .build())
                 .collect(Collectors.toList());
     }
