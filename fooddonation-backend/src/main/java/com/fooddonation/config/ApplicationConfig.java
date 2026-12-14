@@ -30,21 +30,7 @@ public class ApplicationConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // ALTERNATIVE APPROACH: Pass the beans as parameters to avoid IDE method-call confusion
-//    @Bean
-//    public AuthenticationProvider authenticationProvider(
-//            UserDetailsService userDetailsService,
-//            PasswordEncoder passwordEncoder) {
-//
-//        // Fully qualified path forces the IDE to use the correct Spring Security class
-//        org.springframework.security.authentication.dao.DaoAuthenticationProvider authProvider =
-//                new org.springframework.security.authentication.dao.DaoAuthenticationProvider();
-//
-//        authProvider.setUserDetailsService(userDetailsService);
-//        authProvider.setPasswordEncoder(passwordEncoder);
-//
-//        return authProvider;
-//    }
+  
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider =
