@@ -82,7 +82,7 @@ public class DashboardService {
                 .build();
     }
 
-    // THE MISSING METHOD IS HERE
+    
     public java.util.List<Pickup> getMyPickups() {
         User ngo = getCurrentUser();
         return pickupRepository.findByNgoIdOrderByCreatedAtDesc(ngo.getId());
